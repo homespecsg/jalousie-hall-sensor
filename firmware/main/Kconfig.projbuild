@@ -1,0 +1,17 @@
+menu "Jalousie basic firmware"
+
+    config JAL_POSITION_SENSOR
+        bool "Support the position sensor board (ps v0.2)"
+        default n
+        help
+            Off: the firmware works from the step count alone and the sensor code is not built.
+            On: the sensor board on the I2C terminal is read. Its table is recorded automatically after a
+            successful limit search (Matter calibration mode). Not tested on hardware.
+
+    config JAL_POSITION_SENSOR_MODE
+        int "Position sensor mode at first start (1 = read only, 2 = correct the step count)"
+        depends on JAL_POSITION_SENSOR
+        range 1 2
+        default 1
+
+endmenu
